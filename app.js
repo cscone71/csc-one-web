@@ -1,4 +1,4 @@
-const GOOGLE_CLIENT_ID = '651704711050-3hrvviapgofad5glf89ja14hmtdqh9j0q.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '651704711050-3hrvviapgofad5gf89ja14hmt6qh9j0q.apps.googleusercontent.com';
 const ADMIN_EMAIL = 'cscone71@gmail.com';
 
 const state = {
@@ -277,7 +277,6 @@ function runImageTool() {
 
 document.getElementById('runImageToolBtn').addEventListener('click', runImageTool);
 
-// Auto-clear after Download so next photo starts clean
 document.getElementById('downloadBtn').addEventListener('click', () => {
   setTimeout(() => {
     resetAllToolWorkspaces();
