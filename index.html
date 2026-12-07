@@ -1,215 +1,152 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSC ONE Tools — Photo, PDF </title>
+  <title>PDFWala — Free Online PDF Tools, Merge, Split, Compress, Convert &amp; Edit PDF</title>
+  <meta name="description" content="PDFWala: Free all-in-one online PDF tools to Merge, Split, Compress, Convert, Rotate, Watermark, Sign, Edit, OCR and Summarize PDFs." />
   <link rel="stylesheet" href="style.css" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
       <a href="#home" class="brand" id="brandHome">
-        <img src="logo.jpg" alt="CSC ONE" class="brand-logo" />
-        <div>
-          <div class="brand-title">CSC ONE Tools</div>
-          <div class="brand-sub">Image, PDF &amp; Bihar Citizen Hub</div>
-        </div>
+        <span class="brand-badge">PDF</span>
+        <span class="brand-name">PDF<strong>Wala</strong></span>
       </a>
 
-      <nav class="nav-links">
-        <button class="nav-link active" data-view="home">All Tools</button>
-        <button class="nav-link" data-tool="reduce-kb">Compress KB/MB</button>
-        <button class="nav-link" data-tool="resize-px">Resize Pixel</button>
-        <button class="nav-link" data-tool="passport-a4">Passport Photo</button>
-        <button class="nav-link" data-tool="crop">Crop</button>
-        <button class="nav-link" data-tool="img-to-pdf">PDF Tools</button>
-        <button class="nav-link" data-view="status">Status Track</button>
-        <button class="nav-link hidden" id="navAdmin" data-view="admin">Admin</button>
+      <nav class="main-nav">
+        <button class="nav-item" data-tool="merge">MERGE PDF</button>
+        <button class="nav-item" data-tool="split">SPLIT PDF</button>
+        <button class="nav-item" data-tool="compress">COMPRESS PDF</button>
+        <button class="nav-item" data-cat="Convert PDF">CONVERT PDF ▾</button>
+        <button class="nav-item active" data-cat="All" id="navAllTools">ALL PDF TOOLS ▾</button>
       </nav>
 
-      <button id="googleAuthBtn" class="btn-google">
-        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/></svg>
-        <span id="googleAuthText">Continue with Google</span>
-      </button>
+      <div class="header-actions">
+        <button id="btnWorkflow" class="btn-ghost" data-cat="Workflows">Workflows</button>
+        <button id="btnUpgrade" class="btn-premium">★ Upgrade to Premium</button>
+        <button id="googleLoginBtn" class="btn-login">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/></svg>
+          <span id="loginBtnText">Log in</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <div id="toast" class="toast hidden"></div>
 
-  <main class="container main-wrap">
-    <!-- HOME DASHBOARD (Pi7-style Tool Grid + Search) -->
-    <section id="viewHome" class="view">
-      <div class="hero-bar">
+  <!-- HOME DASHBOARD -->
+  <main id="viewHome" class="container main">
+    <section class="hero">
+      <div class="hero-top">
         <div>
-          <h1>Compress, Resize, Crop &amp; Bihar Citizen Services</h1>
-          <p class="muted">Login to Google</p>
+          <h1 id="heroGreeting">Every tool you need to work with PDFs in one place</h1>
+          <p class="hero-sub">Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.</p>
         </div>
-        <div class="user-pill" id="userStatusPill">Free</div>
+        <div id="planBadge" class="plan-pill">Free Plan • Guest</div>
       </div>
 
-      <div class="search-box">
-        <input id="toolSearch" type="text" placeholder="Tools (: 20KB, Passport, Signature, Name & DOB, PDF, Bihar)..." />
-      </div>
-
-      <h2 class="section-title">Most Used Image &amp; Form Tools</h2>
-      <div class="tool-grid" id="mostUsedGrid">
-        <button class="tool-card" data-tool="reduce-kb"><strong>Reduce Image Size (KB / MB)</strong><span>20KB, 50KB, 100KB या MB में बदलें</span></button>
-        <button class="tool-card" data-tool="resize-px"><strong>Resize Image Pixel</strong><span>Width × Height pxl</span></button>
-        <button class="tool-card" data-tool="passport-a4"><strong>Passport Photo Maker (A4)</strong><span>6 to 12 A4 Size</span></button>
-        <button class="tool-card" data-tool="crop"><strong>Crop Image (Free / Passport)</strong><span>Photo & Sing crop</span></button>
-        <button class="tool-card" data-tool="name-dob"><strong>Add Name &amp; DOB on Photo</strong><span>SSC / </span></button>
-        <button class="tool-card" data-tool="merge-ps"><strong>Merge Photo &amp; Signature</strong><span>photo sign joint</span></button>
-        <button class="tool-card" data-tool="sign-resize"><strong>Signature Resize (10–20 KB)</strong><span>sign kb to mb</span></button>
-        <button class="tool-card" data-tool="img-to-pdf"><strong>Image to PDF (JPG/PNG → PDF)</strong><span>photo to pdf</span></button>
-        <button class="tool-card" data-tool="pdf-to-jpg"><strong>PDF to JPG Converter</strong><span>PDF to jpg</span></button>
-      </div>
-
-      <h2 class="section-title">appliction Status ckeck (Direct Portals)</h2>
-      <div class="tool-grid">
-        <a class="tool-card link-card" href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार भूमि (परिमार्जन / दाखिल-खारिज)</strong><span>जमाबंदी, रसीद और आवेदन स्टेटस</span></a>
-        <a class="tool-card link-card" href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener"><strong>RTPS Bihar (जाति / आवासीय / आय)</strong><span>आवेदन व सर्टिफिकेट डाउनलोड</span></a>
-        <a class="tool-card link-card" href="https://lokshikayat.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार लोक शिकायत निवारण</strong><span>CO/कर्मचारी न सुनें तो शिकायत करें</span></a>
-        <a class="tool-card link-card" href="https://pmsonline.bihar.gov.in/" target="_blank" rel="noopener"><strong>Bihar Post Matric Scholarship</strong><span>स्कॉलरशिप वेरिफिकेशन व पेमेंट स्टेटस</span></a>
-        <a class="tool-card link-card" href="https://parivahan.gov.in/" target="_blank" rel="noopener"><strong>Parivahan (DL / RC / Challan)</strong><span>ड्राइविंग लाइसेंस और गाड़ी स्टेटस</span></a>
-        <a class="tool-card link-card" href="https://pgportal.gov.in/" target="_blank" rel="noopener"><strong>CPGRAMS (केंद्रीय शिकायत पोर्टल)</strong><span>सरकारी विभाग की ऑनलाइन शिकायत</span></a>
+      <!-- Category Filter Tabs -->
+      <div class="cat-tabs" id="catTabs">
+        <button class="cat-tab active" data-cat="All">All</button>
+        <button class="cat-tab" data-cat="Workflows">Workflows</button>
+        <button class="cat-tab" data-cat="Organize PDF">Organize PDF</button>
+        <button class="cat-tab" data-cat="Optimize PDF">Optimize PDF</button>
+        <button class="cat-tab" data-cat="Convert PDF">Convert PDF</button>
+        <button class="cat-tab" data-cat="Edit PDF">Edit PDF</button>
+        <button class="cat-tab" data-cat="PDF Security">PDF Security</button>
+        <button class="cat-tab" data-cat="PDF Intelligence">PDF Intelligence</button>
       </div>
     </section>
 
-    <!-- TOOL WORKSPACE -->
-    <section id="viewTool" class="view hidden">
-      <div class="tool-header">
-        <button id="backHomeBtn" class="btn-outline">← Home</button>
-        <h2 id="activeToolTitle">Tool</h2>
+    <!-- Heavy 28+ Tools Grid -->
+    <section class="tools-grid" id="toolsGrid"></section>
+
+    <!-- Workflow & Premium Showcase -->
+    <section class="promo-strip">
+      <div class="promo-card">
+        <h3>Create a Workflow</h3>
+        <p>Automate Merge → Compress → Watermark → Page Numbers in one click.</p>
+        <button class="btn-outline" id="openWorkflowBuilder">Create workflow →</button>
       </div>
-
-      <!-- Generic Image Workspace (reduce-kb, resize-px, crop, sign-resize, name-dob) -->
-      <div id="wsImage" class="workspace-card hidden">
-        <div class="ws-grid">
-          <div class="ws-controls">
-            <label class="dropzone">
-              <input id="imgFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
-              <div class="dz-title"> (JPG / PNG / WebP)</div>
-              <div id="imgFileName" class="dz-sub">Select or Drop Image</div>
-            </label>
-
-            <div class="form-row">
-              <div><label>Width (px)</label><input id="inW" type="number" value="200" /></div>
-              <div><label>Height (px)</label><input id="inH" type="number" value="230" /></div>
-              <div><label>Target Size</label><input id="inSize" type="number" value="20" /></div>
-              <div>
-                <label>Unit</label>
-                <select id="inUnit"><option value="KB">KB</option><option value="MB">MB</option></select>
-              </div>
-            </div>
-
-            <div class="form-row" id="cropBoxRow">
-              <div style="grid-column: span 2;">
-                <label>Crop Zoom: <span id="zoomLabel">100%</span></label>
-                <input id="inZoom" type="range" min="100" max="250" value="100" />
-              </div>
-              <div style="grid-column: span 2;">
-                <label>Format</label>
-                <select id="inFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
-              </div>
-            </div>
-
-            <div id="nameDobFields" class="form-row hidden">
-              <div style="grid-column: span 2;"><label></label><input id="inPhotoName" type="text" placeholder="उदा: AMIT KUMAR" /></div>
-              <div style="grid-column: span 2;"><label> (DOP / DOB)</label><input id="inPhotoDob" type="text" placeholder="उदा: 07-12-2026" /></div>
-            </div>
-
-            <div id="sheetFields" class="form-row hidden">
-              <div style="grid-column: span 4;">
-                <label>A4 size</label>
-                <select id="inSheetCount"><option value="6">6  (1)</option><option value="12">12 (2)</option><option value="18">18 (3)</option></select>
-              </div>
-            </div>
-
-            <button id="runImageToolBtn" class="btn-primary"></button>
-          </div>
-
-          <div class="ws-preview">
-            <canvas id="outCanvas" class="hidden"></canvas>
-            <div id="previewEmpty" class="mutedा"></div>
-            <div id="outMeta" class="meta-badge hidden"></div>
-            <a id="downloadBtn" download="csc_one_output.jpg" class="btn-success hidden"></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Merge Photo + Signature Workspace -->
-      <div id="wsMerge" class="workspace-card hidden">
-        <div class="ws-grid">
-          <div class="ws-controls">
-            <label class="dropzone"><input id="mergePhotoIn" type="file" accept="image/*" class="hidden" /><div class="dz-title">1. फोटो चुनें (JPG/PNG)</div></label>
-            <label class="dropzone"><input id="mergeSignIn" type="file" accept="image/*" class="hidden" /><div class="dz-title">2. सिग्नेचर चुनें (JPG/PNG)</div></label>
-            <button id="runMergeBtn" class="btn-primary">फोटो + सिग्नेचर जोड़ें</button>
-          </div>
-          <div class="ws-preview">
-            <canvas id="mergeCanvas" class="hidden"></canvas>
-            <a id="downloadMergeBtn" download="photo_signature_merged.jpg" class="btn-success hidden">डाउनलोड करें (JPG)</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Image to PDF Workspace -->
-      <div id="wsImgToPdf" class="workspace-card hidden">
-        <div class="ws-controls">
-          <label class="dropzone">
-            <input id="pdfImgsInput" type="file" accept="image/jpeg,image/png" multiple class="hidden" />
-            <div class="dz-title">1 या ज़्यादा JPG / PNG</div>
-            <div id="pdfImgsCount" class="dz-sub"></div>
-          </label>
-          <button id="buildPdfBtn" class="btn-primary">PDF </button>
-        </div>
-      </div>
-
-      <!-- PDF to JPG Workspace -->
-      <div id="wsPdfToJpg" class="workspace-card hidden">
-        <div class="ws-controls">
-          <label class="dropzone">
-            <input id="pdfToJpgInput" type="file" accept="application/pdf" class="hidden" />
-            <div class="dz-title">PDF फाइल अपलोड करें</div>
-            <div id="pdfToJpgName" class="dz-sub">कोई PDF नहीं चुनी गई</div>
-          </label>
-          <button id="convertPdfBtn" class="btn-primary">PDF से JPG फोटो निकालें</button>
-        </div>
-        <div id="pdfPagesOut" class="pdf-pages-grid"></div>
-      </div>
-    </section>
-
-    <!-- STATUS & SERVICES VIEW -->
-    <section id="viewStatus" class="view hidden">
-      <div class="tool-header">
-        <button class="btn-outline" id="backFromStatus">← </button>
-        <h2></h2>
-      </div>
-      <div class="workspace-card">
-        <p class="muted" style="margin-bottom:14px;">:</p>
-        <div class="tool-grid">
-          <a class="tool-card link-card" href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार भूमि (परिमार्जन प्लस)</strong><span>दाखिल-खारिज और रसीद चेक</span></a>
-          <a class="tool-card link-card" href="https://lokshikayat.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार लोक शिकायत निवारण</strong><span>CO/कर्मचारी न सुने तो शिकायत</span></a>
-          <a class="tool-card link-card" href="https://epds.bihar.gov.in/" target="_blank" rel="noopener"><strong>ePDS बिहार राशन कार्ड</strong><span>राशन कार्ड लिस्ट व स्टेटस</span></a>
-          <a class="tool-card link-card" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener"><strong>Sanchar Saathi</strong><span>चोरी फोन ब्लॉक व सिम जांच</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMIN VIEW (ONLY cscone71@gmail.com) -->
-    <section id="viewAdmin" class="view hidden">
-      <div class="tool-header">
-        <button class="btn-outline" id="backFromAdmin">← </button>
-        <h2>CSC ONE Admin Panel (cscone71@gmail.com)</h2>
-      </div>
-      <div class="workspace-card">
-        <p class="muted"> Google <strong>cscone71@gmail.com</strong> Admin ।</p>
+      <div class="promo-card premium-card">
+        <h3>Get more with PDFWala Premium</h3>
+        <p>Unlimited batch PDFs, AI Summarize &amp; Translate PDF, Team Work &amp; OCR Pro — ₹49/mo or ₹299/year.</p>
+        <button class="btn-premium" id="openPremiumFromStrip">Get Premium</button>
       </div>
     </section>
   </main>
+
+  <!-- TOOL WORKSPACE -->
+  <main id="viewTool" class="container main hidden">
+    <div class="ws-header">
+      <button id="backBtn" class="btn-outline">← All PDF Tools</button>
+      <h2 id="wsTitle">Tool Title</h2>
+      <span id="wsCatBadge" class="cat-badge">Category</span>
+    </div>
+
+    <div class="ws-box">
+      <p id="wsDesc" class="ws-desc"></p>
+
+      <label class="dropzone" id="dropzone">
+        <input id="toolFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.html,.txt" multiple class="hidden" />
+        <div class="dz-btn">Select PDF / Files</div>
+        <div id="dzFileList" class="dz-sub">or drop files here</div>
+      </label>
+
+      <!-- Dynamic Options Area -->
+      <div id="wsOptions" class="ws-options"></div>
+
+      <button id="wsRunBtn" class="btn-action">Process PDF Now →</button>
+
+      <div id="wsOutput" class="ws-output hidden"></div>
+    </div>
+  </main>
+
+  <!-- PREMIUM / PAYMENT MODAL -->
+  <div id="premiumModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Upgrade to PDFWala Premium</h3>
+        <button id="closePremiumModal" class="close-x">✕</button>
+      </div>
+      <div class="plans-row">
+        <div class="plan-box">
+          <h4>Monthly Pass</h4>
+          <div class="price">₹49<span>/month</span></div>
+          <ul>
+            <li>✓ Ad-free workspace</li>
+            <li>✓ Unlimited PDFs &amp; Batch</li>
+            <li>✓ AI Summarize &amp; Translate</li>
+            <li>✓ Team Work &amp; Workflows</li>
+          </ul>
+          <button class="btn-action pay-btn" data-plan="Monthly ₹49">Pay ₹49 via UPI / Card</button>
+        </div>
+        <div class="plan-box featured">
+          <div class="save-tag">SAVE 49%</div>
+          <h4>Yearly Pro</h4>
+          <div class="price">₹299<span>/year</span></div>
+          <ul>
+            <li>✓ Everything in Monthly</li>
+            <li>✓ Priority OCR &amp; Repair PDF</li>
+            <li>✓ 5 Team Members</li>
+            <li>✓ Custom Watermark Presets</li>
+          </ul>
+          <button class="btn-action pay-btn" data-plan="Yearly ₹299">Pay ₹299 via UPI / Card</button>
+        </div>
+      </div>
+      <div id="upiBox" class="upi-box hidden">
+        <p id="upiPlanText" style="font-weight:700;"></p>
+        <p class="muted">Connect your Razorpay / Cashfree / UPI Merchant Key here for live instant activation.</p>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
