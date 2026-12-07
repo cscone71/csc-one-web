@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSC ONE Tools — फोटो रीसाइज़, क्रॉप, PDF व बिहार सेवा पोर्टल</title>
+  <title>CSC ONE Tools — Photo, PDF </title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -21,13 +21,13 @@
       </a>
 
       <nav class="nav-links">
-        <button class="nav-link active" data-view="home">सभी टूल्स</button>
+        <button class="nav-link active" data-view="home">All Tools</button>
         <button class="nav-link" data-tool="reduce-kb">Compress KB/MB</button>
         <button class="nav-link" data-tool="resize-px">Resize Pixel</button>
         <button class="nav-link" data-tool="passport-a4">Passport Photo</button>
         <button class="nav-link" data-tool="crop">Crop</button>
         <button class="nav-link" data-tool="img-to-pdf">PDF Tools</button>
-        <button class="nav-link" data-view="status">बिहार स्टेटस</button>
+        <button class="nav-link" data-view="status">Status Track</button>
         <button class="nav-link hidden" id="navAdmin" data-view="admin">Admin</button>
       </nav>
 
@@ -46,29 +46,29 @@
       <div class="hero-bar">
         <div>
           <h1>Compress, Resize, Crop &amp; Bihar Citizen Services</h1>
-          <p class="muted">बिना लॉगिन के सभी बेसिक टूल्स फ्री चलाएं • प्रो टूल्स और एडमिन के लिए Google से लॉगिन करें</p>
+          <p class="muted">Login to Google</p>
         </div>
-        <div class="user-pill" id="userStatusPill">Guest Mode</div>
+        <div class="user-pill" id="userStatusPill">Free</div>
       </div>
 
       <div class="search-box">
-        <input id="toolSearch" type="text" placeholder="टूल खोजें (जैसे: 20KB, Passport, Signature, Name & DOB, PDF, Bihar)..." />
+        <input id="toolSearch" type="text" placeholder="Tools (: 20KB, Passport, Signature, Name & DOB, PDF, Bihar)..." />
       </div>
 
       <h2 class="section-title">Most Used Image &amp; Form Tools</h2>
       <div class="tool-grid" id="mostUsedGrid">
         <button class="tool-card" data-tool="reduce-kb"><strong>Reduce Image Size (KB / MB)</strong><span>20KB, 50KB, 100KB या MB में बदलें</span></button>
-        <button class="tool-card" data-tool="resize-px"><strong>Resize Image Pixel</strong><span>Width × Height पिक्सेल सेट करें</span></button>
-        <button class="tool-card" data-tool="passport-a4"><strong>Passport Photo Maker (A4)</strong><span>6 या 12 फोटो की A4 शीट बनाएं</span></button>
-        <button class="tool-card" data-tool="crop"><strong>Crop Image (Free / Passport)</strong><span>फोटो या सिग्नेचर क्रॉप करें</span></button>
-        <button class="tool-card" data-tool="name-dob"><strong>Add Name &amp; DOB on Photo</strong><span>SSC / पुलिस फॉर्म के लिए नाम व तारीख</span></button>
-        <button class="tool-card" data-tool="merge-ps"><strong>Merge Photo &amp; Signature</strong><span>फोटो और सिग्नेचर एक साथ जोड़ें</span></button>
-        <button class="tool-card" data-tool="sign-resize"><strong>Signature Resize (10–20 KB)</strong><span>सिग्नेचर को सही साइज़ में बदलें</span></button>
-        <button class="tool-card" data-tool="img-to-pdf"><strong>Image to PDF (JPG/PNG → PDF)</strong><span>कई फोटो से एक PDF बनाएं</span></button>
-        <button class="tool-card" data-tool="pdf-to-jpg"><strong>PDF to JPG Converter</strong><span>PDF के हर पेज को JPG फोटो बनाएं</span></button>
+        <button class="tool-card" data-tool="resize-px"><strong>Resize Image Pixel</strong><span>Width × Height pxl</span></button>
+        <button class="tool-card" data-tool="passport-a4"><strong>Passport Photo Maker (A4)</strong><span>6 to 12 A4 Size</span></button>
+        <button class="tool-card" data-tool="crop"><strong>Crop Image (Free / Passport)</strong><span>Photo & Sing crop</span></button>
+        <button class="tool-card" data-tool="name-dob"><strong>Add Name &amp; DOB on Photo</strong><span>SSC / </span></button>
+        <button class="tool-card" data-tool="merge-ps"><strong>Merge Photo &amp; Signature</strong><span>photo sign joint</span></button>
+        <button class="tool-card" data-tool="sign-resize"><strong>Signature Resize (10–20 KB)</strong><span>sign kb to mb</span></button>
+        <button class="tool-card" data-tool="img-to-pdf"><strong>Image to PDF (JPG/PNG → PDF)</strong><span>photo to pdf</span></button>
+        <button class="tool-card" data-tool="pdf-to-jpg"><strong>PDF to JPG Converter</strong><span>PDF to jpg</span></button>
       </div>
 
-      <h2 class="section-title">बिहार व सरकारी स्टेटस चेक (Direct Portals)</h2>
+      <h2 class="section-title">appliction Status ckeck (Direct Portals)</h2>
       <div class="tool-grid">
         <a class="tool-card link-card" href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार भूमि (परिमार्जन / दाखिल-खारिज)</strong><span>जमाबंदी, रसीद और आवेदन स्टेटस</span></a>
         <a class="tool-card link-card" href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener"><strong>RTPS Bihar (जाति / आवासीय / आय)</strong><span>आवेदन व सर्टिफिकेट डाउनलोड</span></a>
@@ -82,7 +82,7 @@
     <!-- TOOL WORKSPACE -->
     <section id="viewTool" class="view hidden">
       <div class="tool-header">
-        <button id="backHomeBtn" class="btn-outline">← सभी टूल्स पर वापस जाएं</button>
+        <button id="backHomeBtn" class="btn-outline">← Home</button>
         <h2 id="activeToolTitle">Tool</h2>
       </div>
 
@@ -92,7 +92,7 @@
           <div class="ws-controls">
             <label class="dropzone">
               <input id="imgFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
-              <div class="dz-title">फोटो चुनें (JPG / PNG / WebP)</div>
+              <div class="dz-title"> (JPG / PNG / WebP)</div>
               <div id="imgFileName" class="dz-sub">Select or Drop Image</div>
             </label>
 
@@ -118,25 +118,25 @@
             </div>
 
             <div id="nameDobFields" class="form-row hidden">
-              <div style="grid-column: span 2;"><label>फोटो पर नाम</label><input id="inPhotoName" type="text" placeholder="उदा: AMIT KUMAR" /></div>
-              <div style="grid-column: span 2;"><label>तारीख (DOP / DOB)</label><input id="inPhotoDob" type="text" placeholder="उदा: 07-12-2026" /></div>
+              <div style="grid-column: span 2;"><label></label><input id="inPhotoName" type="text" placeholder="उदा: AMIT KUMAR" /></div>
+              <div style="grid-column: span 2;"><label> (DOP / DOB)</label><input id="inPhotoDob" type="text" placeholder="उदा: 07-12-2026" /></div>
             </div>
 
             <div id="sheetFields" class="form-row hidden">
               <div style="grid-column: span 4;">
-                <label>A4 शीट में फोटो संख्या</label>
-                <select id="inSheetCount"><option value="6">6 फोटो (1 लाइन)</option><option value="12">12 फोटो (2 लाइन)</option><option value="18">18 फोटो (3 लाइन)</option></select>
+                <label>A4 size</label>
+                <select id="inSheetCount"><option value="6">6  (1)</option><option value="12">12 (2)</option><option value="18">18 (3)</option></select>
               </div>
             </div>
 
-            <button id="runImageToolBtn" class="btn-primary">प्रोसेस करें और प्रीव्यू देखें</button>
+            <button id="runImageToolBtn" class="btn-primary"></button>
           </div>
 
           <div class="ws-preview">
             <canvas id="outCanvas" class="hidden"></canvas>
-            <div id="previewEmpty" class="muted">फोटो अपलोड करने के बाद यहाँ लाइव रिजल्ट दिखेगा</div>
+            <div id="previewEmpty" class="mutedा"></div>
             <div id="outMeta" class="meta-badge hidden"></div>
-            <a id="downloadBtn" download="csc_one_output.jpg" class="btn-success hidden">फाइल डाउनलोड करें</a>
+            <a id="downloadBtn" download="csc_one_output.jpg" class="btn-success hidden"></a>
           </div>
         </div>
       </div>
@@ -161,10 +161,10 @@
         <div class="ws-controls">
           <label class="dropzone">
             <input id="pdfImgsInput" type="file" accept="image/jpeg,image/png" multiple class="hidden" />
-            <div class="dz-title">1 या ज़्यादा JPG / PNG फोटो चुनें</div>
-            <div id="pdfImgsCount" class="dz-sub">कोई फोटो नहीं चुनी गई</div>
+            <div class="dz-title">1 या ज़्यादा JPG / PNG</div>
+            <div id="pdfImgsCount" class="dz-sub"></div>
           </label>
-          <button id="buildPdfBtn" class="btn-primary">PDF बनाएं और डाउनलोड करें</button>
+          <button id="buildPdfBtn" class="btn-primary">PDF </button>
         </div>
       </div>
 
@@ -185,11 +185,11 @@
     <!-- STATUS & SERVICES VIEW -->
     <section id="viewStatus" class="view hidden">
       <div class="tool-header">
-        <button class="btn-outline" id="backFromStatus">← वापस जाएं</button>
-        <h2>बिहार व केंद्रीय ऑनलाइन सेवाएं</h2>
+        <button class="btn-outline" id="backFromStatus">← </button>
+        <h2></h2>
       </div>
       <div class="workspace-card">
-        <p class="muted" style="margin-bottom:14px;">सही सरकारी पोर्टल पर जाकर अपना स्टेटस, आवेदन या शिकायत दर्ज करें:</p>
+        <p class="muted" style="margin-bottom:14px;">:</p>
         <div class="tool-grid">
           <a class="tool-card link-card" href="https://biharbhumi.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार भूमि (परिमार्जन प्लस)</strong><span>दाखिल-खारिज और रसीद चेक</span></a>
           <a class="tool-card link-card" href="https://lokshikayat.bihar.gov.in/" target="_blank" rel="noopener"><strong>बिहार लोक शिकायत निवारण</strong><span>CO/कर्मचारी न सुने तो शिकायत</span></a>
@@ -202,11 +202,11 @@
     <!-- ADMIN VIEW (ONLY cscone71@gmail.com) -->
     <section id="viewAdmin" class="view hidden">
       <div class="tool-header">
-        <button class="btn-outline" id="backFromAdmin">← वापस जाएं</button>
+        <button class="btn-outline" id="backFromAdmin">← </button>
         <h2>CSC ONE Admin Panel (cscone71@gmail.com)</h2>
       </div>
       <div class="workspace-card">
-        <p class="muted">आप अपने Google अकाउंट <strong>cscone71@gmail.com</strong> से वेरिफाइड Admin के रूप में लॉगिन हैं।</p>
+        <p class="muted"> Google <strong>cscone71@gmail.com</strong> Admin ।</p>
       </div>
     </section>
   </main>
